@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.facebook.aura.clone">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:label="Muse Room"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false"
+        android:allowBackup="false">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".AccountActivity" android:exported="false" />
+        <activity android:name=".AgentActivity" android:exported="false" />
+        <activity android:name=".RoomListActivity" android:exported="false" />
+        <activity android:name=".RoomActivity" android:exported="false" />
+
+        <!-- Slot viewers: one process per slot (max 5 accounts) so each WebView
+             data directory (cookies/session) is isolated per Meta account. -->
+        <activity android:name=".Slot0" android:process=":slot0" android:exported="false" />
+        <activity android:name=".Slot1" android:process=":slot1" android:exported="false" />
+        <activity android:name=".Slot2" android:process=":slot2" android:exported="false" />
+        <activity android:name=".Slot3" android:process=":slot3" android:exported="false" />
+        <activity android:name=".Slot4" android:process=":slot4" android:exported="false" />
+
+        <!-- Drivers share the process of their slot (same WebView suffix/session). -->
+        <activity android:name=".Driver0" android:process=":slot0" android:exported="false" />
+        <activity android:name=".Driver1" android:process=":slot1" android:exported="false" />
+        <activity android:name=".Driver2" android:process=":slot2" android:exported="false" />
+        <activity android:name=".Driver3" android:process=":slot3" android:exported="false" />
+        <activity android:name=".Driver4" android:process=":slot4" android:exported="false" />
+    </application>
+</manifest>
